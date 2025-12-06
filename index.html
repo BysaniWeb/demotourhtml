@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster esports  - Free Fire Tournaments</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <style>
+        /* Custom CSS */
+        :root {
+            --dark-bg: #0c0c1e;
+            --dark-card: #1a1a33;
+            --neon-blue: #00bcd4;
+            --neon-purple: #9c27b0;
+            --neon-green: #4CAF50;
+            --text-color: #e0e0e0;
+            --accent-glow: #e74c3c; /* Reddish glow for main accents */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Header */
+        .main-header {
+            background-color: var(--dark-card);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--neon-purple);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden; /* For header animation */
+        }
+             const titletext = "monster esports"
+        #website-title { "MONSTER ESPORTS"
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            color: var(--accent-glow);
+            letter-spacing: 5px;
+            opacity: 0; /* Initial state for GSAP entrance animation */
+            display: inline-block; /* Required for span children */
+            /* Initial text shadow for consistency before animation starts */
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.7), 0 0 20px rgba(231, 76, 60, 0.5);
+        }
+
+        #website-title span { "MONSTER ESPORTS"
+            display: inline-block; /* Each letter as a block for individual animation */
+            opacity: 0; /* Initial state for GSAP entrance animation */
+        }
+
+        /* GLOWING AND NEON EFFECT WITH ZOOM IN/OUT LOOP ANIMATION */
+        #website-title.animate-loop {
+            animation: zoomGlowLoop 4s infinite alternate ease-in-out; /* Loop animation starts after entrance */
+        }
+
+        @keyframes zoomGlowLoop {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px var(--accent-glow),    /* Base glow */
+                             0 0 20px var(--accent-glow),    /* Medium glow */
+                             0 0 30px var(--neon-blue);      /* Neon blue secondary glow */
+            }
+            50% {
+                transform: scale(1.05); /* Slightly zoom in */
+                text-shadow: 0 0 15px var(--accent-glow),    /* Stronger base glow */
+                             0 0 30px var(--accent-glow),    /* Stronger medium glow */
+                             0 0 50px var(--neon-blue),      /* Stronger neon blue */
+                             0 0 70px var(--neon-purple);    /* Even stronger neon purple for deeper effect */
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px var(--accent-glow),
+                             0 0 20px var(--accent-glow),
+                             0 0 30px var(--neon-blue);
+            }
+        }
+
+        /* General Section Styling */
+        .section-container {
+            padding: 100px 20px;
+            margin: 0 auto;
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1; /* Ensure sections are above any background effects */
+        }
+
+        .section-container h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3em;
+            color: var(--neon-blue);
+            margin-bottom: 50px;
+            text-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-container h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--neon-blue);
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* Stats Section */
+        #stats-section {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            margin-top: 50px; /* Space from header */
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 40px;
+        }
+
+        .stat-item {
+            background: linear-gradient(45deg, #2a2a47, #3a3a60);
+            padding: 40px 50px;
+            border-radius: 20px;
+            width: 450px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before { /* Border glow effect */
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-green));
+            z-index: -1;
+            border-radius: 25px;
+            filter: blur(8px);
+            opacity: 0.6;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-15px);
+            background: linear-gradient(45deg, #3a3a60, #4a4a70);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5em;
+            color: var(--neon-green);
+            display: block;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(76, 175, 80, 0.7);
+        }
+
+        .stat-item p {
+            font-size: 1.8em;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        /* App Showcase Section (iPhone Mockup) */
+        #app-showcase {
+            background: linear-gradient(135deg, var(--dark-bg), #11112b);
+            border-top: 2px dashed rgba(255, 255, 255, 0.1);
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .iphone-mockup-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 0;
+        }
+
+        .iphone-mockup {
+            width: 375px; /* iPhone X/XS/11 Pro/12 Mini width */
+            height: 750px; /* iPhone X/XS/11 Pro/12 Mini height */
+            background-color: #000;
+            border-radius: 50px;
+            box-shadow: 0 0 0 10px #333, 0 0 0 12px #555, 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px; /* Space for bezel */
+        }
+
+        .iphone-mockup::before { /* Notch */
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background-color: #000;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 2;
+        }
+
+        .iphone-mockup::after { /* Speaker */
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 6px;
+            background-color: #333;
+            border-radius: 3px;
+            z-index: 3;
+        }
+
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #fff; /* Screen background */
+            border-radius: 35px;
+            overflow: hidden; /* Crucial for screenshot carousel */
+            position: relative;
+        }
+
+        /* Swiper specific styles */
+        .app-swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            /* Shake animation */
+            transition: transform 0.1s ease-in-out;
+        }
+
+        .swiper-slide img.shake-animation {
+            animation: screenshotShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+
+        @keyframes screenshotShake {
+          10%, 90% {
+            transform: translate3d(-1px, 0, 0);
+          }
+          
+          20%, 80% {
+            transform: translate3d(2px, 0, 0);
+          }
+
+          30%, 50%, 70% {
+            transform: translate3d(-4px, 0, 0);
+          }
+
+          40%, 60% {
+            transform: translate3d(4px, 0, 0);
+          }
+        }
+
+
+        /* Swiper Navigation & Pagination Overrides */
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--neon-blue) !important;
+            font-size: 2em !important;
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background-color: rgba(0, 188, 212, 0.3);
+            transform: scale(1.1);
+        }
+
+        .swiper-button-next::after, .swiper-button-prev::after {
+            font-size: 1.2em !important; /* Adjust icon size */
+        }
+
+        .swiper-pagination-bullet {
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            opacity: 0.7 !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            background-color: var(--neon-blue) !important;
+            opacity: 1 !important;
+        }
+
+        .screenshot-hint {
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #bbb;
+            font-style: italic;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Download Section */
+        #download-section {
+            background-color: var(--dark-card);
+            padding-bottom: 100px;
+            border-radius: 15px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 50px;
+        }
+
+        #download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background-color: var(--accent-glow);
+            color: white;
+            padding: 25px 50px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 2em;
+            font-weight: bold;
+            margin-top: 50px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1; /* For gradient border */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border: none;
+        }
+
+        #download-btn::before { /* Gradient Border Effect */
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-green), var(--neon-blue));
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 65px;
+            filter: blur(8px);
+            animation: gradientBorder 8s ease infinite;
+        }
+
+        #download-btn::after { /* Animated Arrow */
+            content: '→'; /* Unicode right arrow */
+            position: absolute;
+            right: 25px;
+            opacity: 0;
+            transform: translateX(20px);
+            font-size: 1.2em;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        #download-btn:hover {
+            background-color: #c0392b; /* Darker red on hover */
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        #download-btn:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+
+        #download-section p {
+            margin-top: 25px;
+            font-size: 1.3em;
+            color: #bbb;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--dark-bg);
+            color: #888;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 1em;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .main-footer a {
+                color: var(--neon-blue);
+                text-decoration: none;
+                margin: 0 10px;
+                transition: color 0.3s ease;
+        }
+
+        .main-footer a:hover {
+            color: var(--neon-purple);
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            #website-title {
+                font-size: 3.5em;
+            }
+            .section-container h2 {
+                font-size: 2.5em;
+            }
+            .stats-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .stat-item {
+                width: 90%;
+                max-width: 400px;
+                padding: 30px 40px;
+            }
+            .stat-number {
+                font-size: 4em;
+            }
+            .stat-item p {
+                font-size: 1.5em;
+            }
+            .iphone-mockup {
+                width: 320px; /* Smaller iPhone size */
+                height: 640px;
+                border-radius: 40px;
+                padding: 12px;
+            }
+            .iphone-mockup::before {
+                width: 130px;
+                height: 25px;
+                border-bottom-left-radius: 18px;
+                border-bottom-right-radius: 18px;
+            }
+            .iphone-screen {
+                border-radius: 30px;
+            }
+            #download-btn {
+                font-size: 1.6em;
+                padding: 20px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 40px 15px;
+            }
+            #website-title { 
+                font-size: 2.8em;
+                letter-spacing: 3px;
+            }
+            .section-container {
+                padding: 70px 15px;
+            }
+            .section-container h2 {
+                font-size: 2em;
+                margin-bottom: 40px;
+            }
+            .stat-number {
+                font-size: 3em;
+            }
+            .stat-item p {
+                font-size: 1.3em;
+            }
+            .screenshot-hint {
+                font-size: 1em;
+            }
+            #download-btn {
+                font-size: 1.4em;
+                padding: 18px 35px;
+            }
+            #download-section p {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #website-title {
+                font-size: 2em;
+                letter-spacing: 2px;
+            }
+            .main-header {
+                padding: 30px 10px;
+            }
+            .section-container h2 {
+                font-size: 1.7em;
+            }
+            .stat-item {
+                padding: 25px 30px;
+            }
+            .stat-number {
+                font-size: 2.5em;
+            }
+            .stat-item p {
+                font-size: 1.1em;
+            }
+            .iphone-mockup {
+                width: 280px; /* Even smaller iPhone size */
+                height: 560px;
+                border-radius: 35px;
+                padding: 10px;
+            }
+            .iphone-mockup::before {
+                width: 100px;
+                height: 20px;
+                border-bottom-left-radius: 15px;
+                border-bottom-right-radius: 15px;
+            }
+            .iphone-screen {
+                border-radius: 25px;
+            }
+            .swiper-button-next, .swiper-button-prev {
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 1.5em !important;
+            }
+            .swiper-button-next::after, .swiper-button-prev::after {
+                font-size: 1em !important;
+            }
+            #download-btn {
+                font-size: 1.2em;
+                padding: 15px 30px;
+                gap: 10px;
+            }
+            #download-btn::after {
+                right: 15px;
+                font-size: 1em;
+            }
+            #download-section p {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+     <h1 ="website-title">MONSTER ESPORTS</h1>
+    </header> 
+
+
+    <main>
+        <!-- Animated Counters Section -->
+        <section id="stats-section" class="section-container" data-aos="fade-up" data-aos-duration="1000">
+            <h2>Our Achievements</h2>
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-right" data-aos-delay="200">
+                    <span class="stat-number" id="tournaments-counter" data-target="10000">0</span>
+                    <p>Tournaments Hosted</p>
+                </div>
+                <div class="stat-item" data-aos="fade-left" data-aos-delay="400">
+                    <span class="stat-number" id="winners-counter" data-target="10000">0</span>
+                    <p>Daily Winners</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Screenshots Section -->
+        <section id="app-showcase" class="section-container" data-aos="fade-up" data-aos-duration="1000">
+            <h2>App Screenshots</h2>
+            <div class="iphone-mockup-wrapper">
+                <div class="iphone-mockup">
+                    <div class="iphone-screen">
+                        <!-- Swiper -->
+                        <div class="swiper-container app-swiper">
+                            <div class="swiper-wrapper">
+                                <!-- Screenshot 1: Link Added -->
+                                <div class="swiper-slide">
+                                    <a href="YOUR_APP_DOWNLOAD_LINK_HERE" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; height: 100%;">
+                                        <img src="https://i.ibb.co/PsgTB4Y3/Screenshot-20250526-134403.jpg" alt="App Screenshot 1">
+                                    </a>
+                                </div>
+                                <!-- Screenshot 2: Link Added -->
+                                <div class="swiper-slide">
+                                    <a href="YOUR_APP_DOWNLOAD_LINK_HERE" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; height: 100%;">
+                                        <img src="https://i.ibb.co/DPNJ6XJc/Screenshot-20250526-134407.jpg" alt="App Screenshot 2">
+                                    </a>
+                                </div>
+                                <!-- Screenshot 3: Link Added -->
+                                <div class="swiper-slide">
+                                    <a href="YOUR_APP_DOWNLOAD_LINK_HERE" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; height: 100%;">
+                                        <img src="https://i.ibb.co/Ng8hB9GW/Screenshot-20250526-134417.jpg" alt="App Screenshot 3">
+                                    </a>
+                                </div>
+                                <!-- Add more screenshots here following the same pattern -->
+                                <!--
+                                <div class="swiper-slide">
+                                    <a href="YOUR_APP_DOWNLOAD_LINK_HERE" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; height: 100%;">
+                                        <img src="images/screenshot4.png" alt="App Screenshot 4">
+                                    </a>
+                                </div>
+                                -->
+                            </div>
+                            <!-- Add Pagination -->
+                            <div class="swiper-pagination"></div>
+                            <!-- Add Navigation -->
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="screenshot-hint">Slide or click on screenshots to learn more!</p>
+        </section>
+
+        <!-- Download Button Section -->
+        <section id="download-section" class="section-container" data-aos="zoom-in" data-aos-duration="1000">
+            <h2>Ready to Play?</h2>
+            <!-- IMPORTANT: Replace 'YOUR_APP_DOWNLOAD_LINK_HERE' with your actual app download link -->
+            <a href="YOUR_APP_DOWNLOAD_LINK_HERE" id="download-btn" target="_blank" rel="noopener noreferrer">
+                Download Now <span class="arrow-icon"></span>
+            </a>
+            <p>Join the biggest Free Fire tournaments today!</p>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Monster Esports. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a></p>
+    </footer>
+
+    <!-- GSAP Library JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+
+    <!-- AOS Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Swiper.js JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <script>
+        // Custom JavaScript
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Initialize AOS (Animate On Scroll)
+            AOS.init({
+                duration: 1200, // global duration for AOS animations
+                once: true,    // whether animation should happen only once - while scrolling down
+                mirror: false, // whether elements should animate out while scrolling past them
+            });
+
+            // GSAP Header Title Animation (Letter by Letter)
+            const websiteTitle = document.getElementById('website-title');
+            if (websiteTitle) {
+                const text = websiteTitle.textContent;
+                websiteTitle.innerHTML = ''; // Clear existing text
+                text.split('').forEach(char => {
+                    const span = document.createElement('span');
+                    span.textContent = char;
+                    websiteTitle.appendChild(span);
+                });
+
+                gsap.from("#website-title span", {
+                    opacity: 0,
+                    y: -50,
+                    rotationX: 90,
+                    stagger: 0.08, // Delay between each letter's animation
+                    duration: 0.8,
+                    ease: "back.out(1.7)",
+                    delay: 0.5, // Delay before the whole animation starts
+                    onComplete: () => {
+                        // After letter-by-letter entrance, add class to start looping zoom/glow animation
+                        websiteTitle.classList.add('animate-loop');
+                    }
+                });
+            }
+
+            // GSAP Animated Counters with ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+
+            const animateCounter = (id, targetValue, duration) => {
+                const element = document.getElementById(id);
+                if (!element) return;
+
+                const obj = { value: 0 };
+                gsap.to(obj, {
+                    value: targetValue,
+                    duration: duration,
+                    ease: "power2.out",
+                    onUpdate: () => {
+                        element.textContent = Math.floor(obj.value).toLocaleString(); // Add commas for thousands
+                    }
+                });
+            };
+
+            // Trigger counters when the stats section is in view
+            ScrollTrigger.create({
+                trigger: "#stats-section",
+                start: "top 75%", // When the top of the section hits 75% of the viewport
+                onEnter: () => {
+                    animateCounter("tournaments-counter", 10000, 2); // 2 seconds duration
+                    animateCounter("winners-counter", 10000, 2); // 2 seconds duration
+                },
+                once: true // Animation happens only once
+            });
+
+            // Swiper.js for App Screenshots
+            const appSwiper = new Swiper('.app-swiper', {
+                slidesPerView: 1,
+                spaceBetween: 0,
+                loop: true, // Infinite loop
+                effect: 'slide', // Default slide effect
+                speed: 800, // Transition speed in ms
+                autoplay: {
+                    delay: 4000, // 4 seconds
+                    disableOnInteraction: false, // Continue autoplay after user interaction
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                // Optional: Keyboard control
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true,
+                },
+                // Optional: Mousewheel control
+                mousewheel: {
+                    invert: true,
+                },
+                breakpoints: {
+                    // when window width is >= 768px
+                    768: {
+                        slidesPerView: 1,
+                    },
+                    // when window width is >= 480px
+                    480: {
+                        slidesPerView: 1,
+                    }
+                }
+            });
+
+            // Smooth Shake Animation to Screenshot on Slide
+            appSwiper.on('slideChangeTransitionEnd', function () {
+                // Remove shake class from all images first
+                document.querySelectorAll('.swiper-slide img').forEach(img => {
+                    img.classList.remove('shake-animation');
+                });
+
+                // Add shake class to the currently active slide image
+                const activeSlide = appSwiper.slides[appSwiper.activeIndex];
+                const activeImage = activeSlide.querySelector('img');
+                if (activeImage) {
+                    activeImage.classList.add('shake-animation');
+                    // Remove the class after the animation completes (0.4s as per CSS)
+                    setTimeout(() => {
+                        activeImage.classList.remove('shake-animation');
+                    }, 400);
+                }
+            });
+
+            // GSAP Pulse Effect for Download Button
+            const downloadBtn = document.getElementById('download-btn');
+            if (downloadBtn) {
+                gsap.to(downloadBtn, {
+                    scale: 1.05, // Slightly larger
+                    boxShadow: "0 0 30px rgba(231, 76, 60, 0.7)", // Wider, more intense shadow
+                    repeat: -1, // Infinite repeat
+                    yoyo: true, // Go back and forth
+                    ease: "power1.inOut",
+                    duration: 1.5, // Duration of one pulse cycle
+                    delay: 2 // Start after a slight delay
+                });
+            }
+
+        });
+    </script>
+</body>
+</<html>
